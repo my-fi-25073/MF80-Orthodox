@@ -1,27 +1,17 @@
-# frogox_tr
+# MF80-Orthodox firmware
 
-![frogox_tr](imgur.com image replace me!)
+[VIA · Frogox-TrackBall](via.json) · [Trackball settings](config.h)
 
-*A short description of the keyboard/project*
+Hold the key just left of middle click (`DRG_SCR`) and roll the trackball to scroll. Both keymaps start at 900 CPI.
 
-* Keyboard Maintainer: [my-fi](https://github.com/my-fi-25073)
-* Hardware Supported: STM32F072
-* Hardware Availability: Geonworks Frog TKL 8k layout
+- [default](keymaps/default/keymap.c) — single layer with mouse buttons
+- [myfi](keymaps/myfi/keymap.c) — six layers with navigation, symbols and OS shortcuts
 
-Make example for this keyboard (after setting up your build environment):
+## QMK
 
-    make frogox_tr:default
+`qmk_firmware/keyboards/myfi/frogox_tr/`
 
-Flashing example for this keyboard:
-
-    make frogox_tr:default:flash
-
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
-
-## Bootloader
-
-Enter the bootloader in 3 ways:
-
-* **Bootmagic reset**: Hold down the key at (0,0) in the matrix (usually the top left key or Escape) and plug in the keyboard
-* **Physical reset button**: Briefly press the button on the back of the PCB
-* **Keycode in layout**: Press the key mapped to `QK_BOOT` if it is available
+```sh
+qmk compile -kb myfi/frogox_tr -km default
+qmk compile -kb myfi/frogox_tr -km myfi
+```
